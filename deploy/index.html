@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaMed University - Where Science Meets the Future of Learning</title>
+    <meta name="description" content="NovaMed University - A premier institution dedicated to science, research, and innovation in medicine and biology with AI-powered learning assistance.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/chat-animations.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-dna"></i>
+                    <span>NovaMed University</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#ai-assistant" class="nav-link">AI Assistant</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#courses" class="nav-link">Courses & Programs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Where Science Meets the 
+                        <span class="highlight">Future of Learning</span>
+                    </h1>
+                    <p class="hero-description">
+                        Explore the frontiers of medicine and biology with cutting-edge research, 
+                        innovative programs, and AI-powered learning assistance that makes complex 
+                        scientific concepts accessible to every student.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="openAIAssistant()">
+                            <i class="fas fa-robot"></i>
+                            Start Learning with AI
+                        </button>
+                        <a href="#about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="dna-animation">
+                        <div class="dna-strand"></div>
+                        <div class="particles"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section id="ai-assistant" class="ai-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>AI Learning Assistant</h2>
+                    <p>Your personal tutor for medical and biological sciences</p>
+                </div>
+                
+                <div class="ai-interface">
+                    <div class="chat-container" id="chatContainer">
+                        <div class="chat-header">
+                            <div class="ai-avatar">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="ai-info">
+                                <h3>NovaMed AI Assistant</h3>
+                                <span class="status online">Online</span>
+                            </div>
+                            <button class="btn-minimize" onclick="toggleChat()">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI learning assistant. I can help you understand complex topics in medicine, biology, and related sciences. Ask me anything about:</p>
+                                    <ul>
+                                        <li>Human anatomy and physiology</li>
+                                        <li>Diseases and pathology</li>
+                                        <li>Pharmacology and drug interactions</li>
+                                        <li>Biochemistry and molecular biology</li>
+                                        <li>Medical procedures and diagnostics</li>
+                                    </ul>
+                                    <p>What would you like to learn about today?</p>
+                                </div>
+                                <span class="message-time">Now</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <input type="text" 
+                                       id="chatInput" 
+                                       placeholder="Ask about medical or biological topics..." 
+                                       maxlength="500">
+                                <button id="sendButton" onclick="sendMessage()">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="quick-questions">
+                                <span>Quick questions:</span>
+                                <button class="quick-btn" onclick="askQuickQuestion('What happens when someone smokes 10 cigarettes?')">
+                                    Smoking effects
+                                </button>
+                                <button class="quick-btn" onclick="askQuickQuestion('How does the human heart work?')">
+                                    Heart function
+                                </button>
+                                <button class="quick-btn" onclick="askQuickQuestion('What is diabetes?')">
+                                    Diabetes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About NovaMed University</h2>
+                        <p class="lead">
+                            Founded on the principles of innovation, research excellence, and accessible education, 
+                            NovaMed University stands at the forefront of medical and biological sciences education.
+                        </p>
+                        <div class="features">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Cutting-Edge Research</h4>
+                                    <p>State-of-the-art laboratories and research facilities for groundbreaking discoveries.</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>AI-Enhanced Learning</h4>
+                                    <p>Personalized education powered by artificial intelligence and adaptive learning systems.</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Expert Faculty</h4>
+                                    <p>World-renowned professors and researchers dedicated to student success.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">15,000+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Faculty</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Research Labs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Job Placement</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="courses-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Courses & Programs</h2>
+                    <p>Comprehensive programs designed for the future of healthcare and biological sciences</p>
+                </div>
+                
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Medicine (MD)</h3>
+                        <p>Comprehensive medical education with hands-on clinical experience and AI-assisted learning modules.</p>
+                        <ul class="course-features">
+                            <li>6-year program</li>
+                            <li>Clinical rotations</li>
+                            <li>Research opportunities</li>
+                            <li>AI tutoring system</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h3>Biomedical Sciences</h3>
+                        <p>Advanced study of biological systems, molecular biology, and biotechnology applications.</p>
+                        <ul class="course-features">
+                            <li>4-year BSc program</li>
+                            <li>Laboratory training</li>
+                            <li>Industry partnerships</li>
+                            <li>Interactive AI modules</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3>Pharmacology</h3>
+                        <p>Study of drug action, development, and therapeutic applications with AI-powered simulations.</p>
+                        <ul class="course-features">
+                            <li>3-year program</li>
+                            <li>Drug discovery labs</li>
+                            <li>Clinical trials training</li>
+                            <li>AI drug interaction tools</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Neuroscience</h3>
+                        <p>Explore the complexities of the nervous system with cutting-edge research and AI analysis tools.</p>
+                        <ul class="course-features">
+                            <li>4-year program</li>
+                            <li>Brain imaging facilities</li>
+                            <li>Behavioral studies</li>
+                            <li>AI pattern recognition</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with our admissions team and learn more about NovaMed University</p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Address</h4>
+                                <p>123 Innovation Drive<br>Science City, SC 12345<br>United States</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567<br>Admissions: +1 (555) 123-4568</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>info@novamed.edu<br>admissions@novamed.edu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Office Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="admissions">Admissions Inquiry</option>
+                                    <option value="programs">Program Information</option>
+                                    <option value="ai-assistant">AI Assistant Support</option>
+                                    <option value="research">Research Opportunities</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-dna"></i>
+                        <span>NovaMed University</span>
+                    </div>
+                    <p>Advancing the frontiers of medical and biological sciences through innovative education and AI-powered learning.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#ai-assistant">AI Assistant</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="#">Medicine (MD)</a></li>
+                        <li><a href="#">Biomedical Sciences</a></li>
+                        <li><a href="#">Pharmacology</a></li>
+                        <li><a href="#">Neuroscience</a></li>
+                        <li><a href="#">Research Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Research Database</a></li>
+                        <li><a href="#">AI Learning Tools</a></li>
+                        <li><a href="#">Career Services</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 NovaMed University. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script type="module" src="js/ai-assistant.js"></script>
+</body>
+</html>
